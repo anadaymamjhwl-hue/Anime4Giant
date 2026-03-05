@@ -1,23 +1,125 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
   <head>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18",
+    "react-dom": "https://esm.sh/react-dom@18",
+    "react-dom/client": "https://esm.sh/react-dom@18/client"
+  }
+}
+</script>
+    <script type="module">
+import RefreshRuntime from "/@react-refresh"
+RefreshRuntime.injectIntoGlobalHook(window)
+window.$RefreshReg$ = () => {}
+window.$RefreshSig$ = () => (type) => type
+window.__vite_plugin_react_preamble_installed__ = true
+</script>
+
+    <script type="module" src="/@vite/client"></script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anime4Giant - عملاق الانيمي</title>
+    <title>Anime4Giant - عملاق الانيمي | بوابتك لعالم العمالقة والحصريات</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <!-- Google AdSense Script -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246576030331291" crossorigin="anonymous"></script>
+
+    <!-- Meta tags for Google Search and Social Media -->
+    <meta name="description" content="Anime4Giant - المنصة الأقوى لمشاهدة الانيمي والروايات الحصرية للعمالقة. انمي 4 جاينت هو الموقع الأول لمتابعة أحدث أخبار الانيمي وروايات النخبة." />
+    <meta name="keywords" content="انمي, انمي 4 جاينت, عملاق الانيمي, Anime4Giant, مشاهدة انمي, روايات انمي, انمي اون لاين, حصريات الانيمي, بوابات العمالقة, انمي مترجم, تحميل انمي, اوتاكو, اخبار الانيمي, مانجا, روايات حصرية" />
+    <meta name="author" content="Anime4Giant Team" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/jpeg" href="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=100" />
+    <meta property="og:title" content="Anime4Giant - عملاق الانيمي" />
+    <meta property="og:description" content="بوابتك لعالم الانيمي الحصري، الروايات، والمجتمع التفاعلي." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1578632292335-df3abbb0d586?auto=format&fit=crop&q=80&w=400" />
+    <meta property="og:type" content="website" />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="./index.css">
     <style>
-      body { background-color: #050505; margin: 0; font-family: 'Cairo', sans-serif; }
+      :root {
+        --bg-color: #050505;
+      }
+      body {
+        font-family: 'Cairo', 'Poppins', 'Noto Sans SC', sans-serif;
+        background-color: var(--bg-color);
+        color: #ffffff;
+        margin: 0;
+        overflow-x: hidden;
+        transition: direction 0.3s ease;
+      }
+      .glass-effect {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .fire-glow {
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.5), 0 0 30px rgba(239, 68, 68, 0.2);
+      }
+      .logo-text-glow {
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.4);
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #ef4444, #7f1d1d);
+        border-radius: 10px;
+        border: 2px solid #000;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      @keyframes shake {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(10deg); }
+        75% { transform: rotate(-10deg); }
+      }
+      .animate-shake {
+        animation: shake 0.2s ease-in-out infinite;
+      }
+      @keyframes flash {
+        0%, 100% { background-color: rgba(239, 68, 68, 0.1); box-shadow: 0 0 0px transparent; }
+        50% { background-color: rgba(239, 68, 68, 1); box-shadow: 0 0 20px rgba(239, 68, 68, 0.8); color: white; }
+      }
+      .animate-flash {
+        animation: flash 0.8s ease-in-out infinite;
+      }
+      @keyframes blink-red {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.3; transform: scale(0.9); }
+      }
+      .animate-blink-red {
+        animation: blink-red 1s ease-in-out infinite;
+      }
+      .no-select {
+        user-select: none !important;
+        -webkit-user-select: none !important;
+      }
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.4s ease-out forwards;
+      }
     </style>
-  </head>
+
+<script src="/_aistudio-iframe.js"></script></head>
   <body>
     <div id="root"></div>
-    
-    <script type="module" src="./index.tsx"></script>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
